@@ -9,57 +9,184 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:62.5%}
-body{font-family:'Poppins',sans-serif;background:#0d0d1a;color:#f0f2f5;transition:background .3s}
+body{
+font-family:'Poppins',sans-serif;
+background:#0d0d1a;
+color:#f0f2f5;
+transition:background .3s,color .3s;
+overflow-x:hidden;
+position:relative;
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 15% 15%,rgba(0,245,195,.14),transparent 45%),
+radial-gradient(circle at 85% 20%,rgba(255,46,136,.14),transparent 45%),
+radial-gradient(circle at 50% 85%,rgba(90,200,250,.12),transparent 55%);
+opacity:1;
+z-index:-1;
+}
 h1,h2,h3,h4{font-family:'JetBrains Mono',monospace}
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 section{padding:9.5rem 6% 4rem;position:relative}
-.heading{text-align:center;font-size:3.6rem;margin-bottom:3.6rem}
-.header{position:fixed;left:0;top:0;width:100%;padding:1.8rem 6%;display:flex;align-items:center;justify-content:space-between;z-index:999}
-.logo{font-size:2.6rem;font-family:'JetBrains Mono',monospace;font-weight:700}
-nav.navbar{display:flex;gap:2rem;align-items:center}
-nav.navbar a{font-size:1.6rem;opacity:.95}
-#theme-toggle-icon{cursor:pointer;font-size:2rem;margin-left:1rem}
-.btn{display:inline-flex;align-items:center;gap:.8rem;padding:1.1rem 2rem;border-radius:50px;background:linear-gradient(135deg,#00f5c3,#ff2e88);color:#081018;font-weight:700;border:none;cursor:pointer}
-.btn-outline{background:transparent;color:#00f5c3;border:2px solid rgba(0,245,195,.12);padding:1rem 1.8rem;border-radius:50px}
-.glass-card{background:#11111d;border:1px solid rgba(255,255,255,.04);border-radius:1.2rem;padding:1.6rem;overflow:hidden;display:flex;flex-direction:column;gap:1rem}
+.heading{text-align:center;font-size:3.2rem;margin-bottom:3.2rem}
+.header{
+position:fixed;
+left:0;top:0;width:100%;
+padding:1.4rem 6%;
+display:flex;align-items:center;justify-content:space-between;
+z-index:999;
+background:rgba(7,7,15,.85);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+.logo{font-size:2.4rem;font-family:'JetBrains Mono',monospace;font-weight:700}
+nav.navbar{display:flex;gap:1.6rem;align-items:center}
+nav.navbar a{font-size:1.5rem;opacity:.95}
+.btn{
+display:inline-flex;align-items:center;gap:.8rem;
+padding:1.1rem 2.2rem;border-radius:50px;
+background:linear-gradient(135deg,#00f5c3,#ff2e88);
+color:#081018;font-weight:700;border:none;cursor:pointer;
+font-size:1.4rem;
+}
+.btn-outline{
+background:transparent;color:#00f5c3;
+border:2px solid rgba(0,245,195,.3);
+padding:1rem 1.9rem;border-radius:50px;
+font-size:1.4rem;font-weight:600;
+display:inline-flex;align-items:center;gap:.8rem;
+}
+.glass-card{
+background:rgba(17,17,29,.96);
+border:1px solid rgba(255,255,255,.05);
+border-radius:1.2rem;padding:1.8rem;
+display:flex;flex-direction:row;align-items:center;gap:1.6rem;
+transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.glass-card:hover{
+transform:translateY(-6px);
+box-shadow:0 18px 40px rgba(0,0,0,.55);
+border-color:rgba(0,245,195,.7);
+}
 .home{display:flex;gap:3.6rem;align-items:center;justify-content:center;flex-wrap:wrap}
 .home-content{max-width:60rem}
-.home-content h3{color:#a9a9d4;font-size:2.4rem}
-.home-content h1{font-size:4.6rem;line-height:1}
-.typing-container{font-weight:700;color:#00f5c3;margin:1rem 0}
-.home-img img{width:320px;height:320px;object-fit:cover;border-radius:50%;border:6px solid #00f5c3;display:block}
-.profiles-container{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;max-width:1200px;margin:0 auto}
-.profile-card{display:flex;align-items:center;gap:1.4rem;padding:1.6rem;border-radius:1rem}
-.profile-logo{width:7.6rem;height:7.6rem;display:flex;align-items:center;justify-content:center;border-radius:.8rem;background:#0b0b10;flex-shrink:0}
+.home-content h3{color:#a9a9d4;font-size:2.2rem;margin-bottom:.4rem}
+.home-content h1{font-size:4.2rem;line-height:1.1;margin-bottom:1.2rem}
+.typing-container{font-weight:700;color:#00f5c3;margin:1rem 0;font-size:1.7rem}
+.home-content p{color:#a9a9ad;font-size:1.5rem;line-height:1.7}
+.home-img img{
+width:280px;height:280px;object-fit:cover;
+border-radius:50%;border:6px solid #00f5c3;
+box-shadow:0 0 40px rgba(0,245,195,.25);
+}
+.profiles-container{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:1.8rem;
+max-width:1200px;
+margin:0 auto;
+}
+.profile-card{align-items:center}
+.profile-logo{
+width:7.2rem;height:7.2rem;
+display:flex;align-items:center;justify-content:center;
+border-radius:.9rem;background:#05050a;
+flex-shrink:0;
+}
 .profile-logo img{max-width:100%;max-height:100%}
 .profile-body h4{font-size:1.8rem;color:#00f5c3;margin-bottom:.2rem}
-.profile-body p{color:#a9a9ad;font-size:1.3rem;margin-bottom:.4rem}
-.skills-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.skill-card{background:#0f1116;border-radius:1rem;padding:1.4rem;display:flex;flex-direction:column;align-items:center;gap:.8rem;text-align:center;border:1px solid rgba(255,255,255,0.03)}
-.skill-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:.6rem}
-.skill-title{font-size:1.6rem;color:#f0f2f5;font-weight:700}
+.profile-body p{color:#a9a9ad;font-size:1.3rem;margin-bottom:.3rem}
+.skills-grid{
+max-width:1100px;margin:0 auto;
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:1.4rem;
+}
+.skill-card{
+background:#0f1116;border-radius:1rem;padding:1.4rem;
+text-align:center;border:1px solid rgba(255,255,255,.05);
+}
+.skill-icon{
+width:52px;height:52px;border-radius:.8rem;
+display:flex;align-items:center;justify-content:center;
+margin-bottom:.8rem;background:rgba(255,255,255,.02);
+}
+.skill-title{font-size:1.6rem;margin-bottom:.3rem}
 .skill-sub{font-size:1.3rem;color:#a9a9ad}
-.certificates-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;max-width:1200px;margin:0 auto}
-.certificate-block{display:flex;flex-direction:column;border-radius:1rem;overflow:hidden}
-.certificate-thumb{width:100%;height:16rem;object-fit:cover;background:#0b0b10}
-.certificate-body{padding:1.4rem;background:#0d0d14;display:flex;flex-direction:column;gap:.6rem}
-.certificate-body h3{font-size:1.6rem;color:#00f5c3}
-.projects-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
-.project-card{display:flex;flex-direction:column;border-radius:.9rem;overflow:hidden;background:#0f1116;border:1px solid rgba(255,255,255,0.04)}
-.project-thumb{width:100%;height:18rem;object-fit:cover;background:#0b0b10}
-.project-body{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem}
-.project-body h4{color:#00f5c3;font-size:1.6rem}
+.certificates-grid{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:1.6rem;max-width:1200px;margin:0 auto;
+}
+.certificate-block{
+background:#0f1116;border-radius:1.1rem;
+border:1px solid rgba(255,255,255,.05);
+overflow:hidden;display:flex;flex-direction:column;
+}
+.certificate-thumb{
+width:100%;height:14rem;object-fit:cover;
+background:#05050a;
+}
+.certificate-body{padding:1.4rem;display:flex;flex-direction:column;gap:.4rem}
+.certificate-body h3{font-size:1.7rem;color:#00f5c3}
+.certificate-body .meta{font-size:1.25rem;color:#a9a9ad}
+.projects-grid{
+max-width:1200px;margin:0 auto;
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:1.6rem;
+}
+.project-card{
+background:#0f1116;border-radius:1rem;
+border:1px solid rgba(255,255,255,.05);
+overflow:hidden;display:flex;flex-direction:column;
+transition:.3s;
+}
+.project-thumb{
+width:100%;height:18rem;object-fit:cover;
+background:#05050a;
+transition:transform .4s;
+}
+.project-card:hover .project-thumb{transform:scale(1.04)}
+.project-body{padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.project-body h4{color:#00f5c3;font-size:1.7rem}
 .project-body p{color:#a9a9ad;font-size:1.3rem}
-.project-actions{display:flex;gap:.8rem;margin-top:auto;flex-wrap:wrap}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1200px;margin:1.6rem auto}
-.gallery-item img{width:100%;height:12rem;object-fit:cover;border-radius:.6rem;border:1px solid rgba(255,255,255,0.03)}
-.footer{padding:1.8rem 6%;display:flex;justify-content:space-between;align-items:center;background:transparent}
-@media (max-width:1000px){.profiles-container,.certificates-grid,.projects-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.home{flex-direction:column;text-align:center}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.skills-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}}
+.project-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem}
+.gallery-grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:1rem;max-width:1200px;margin:1.6rem auto;
+}
+.gallery-item img{
+width:100%;height:12rem;object-fit:cover;
+border-radius:.7rem;border:1px solid rgba(255,255,255,.06);
+}
+.footer{
+padding:1.8rem 6%;
+display:flex;justify-content:center;align-items:center;
+font-size:1.3rem;color:#a9a9ad;
+background:rgba(7,7,15,.95);
+border-top:1px solid rgba(255,255,255,.06);
+}
+@media (max-width:1000px){
+section{padding:8.5rem 4% 4rem}
+.profiles-container,.certificates-grid,.projects-grid{grid-template-columns:1fr}
+.skills-grid{grid-template-columns:repeat(2,1fr)}
+.home{flex-direction:column;text-align:center}
+.home-img img{width:240px;height:240px;margin-top:1.4rem}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+html{font-size:56%}
+.skills-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr}
+.header{padding:1.2rem 4%}
+.navbar{gap:1rem}
+.home-content h1{font-size:3.4rem}
+}
 </style>
 </head>
 <body>
-<header class="header" style="z-index:999">
+<header class="header">
 <div class="logo">Jayanand<span style="color:#00f5c3">.</span></div>
 <nav class="navbar">
 <a href="#home">Home</a>
@@ -69,10 +196,11 @@ nav.navbar a{font-size:1.6rem;opacity:.95}
 <a href="#certifications">Certs</a>
 <a href="#projects">Projects</a>
 <a href="#contact">Contact</a>
-<i id="theme-toggle-icon" class="fas fa-moon" title="Toggle theme"></i>
 </nav>
 </header>
+
 <main style="position:relative;z-index:2">
+
 <section id="home" class="home" style="padding-top:9.5rem">
 <div class="home-content">
 <h3>Data Analyst</h3>
@@ -82,17 +210,25 @@ nav.navbar a{font-size:1.6rem;opacity:.95}
 I turn raw data into actionable insights by combining SQL, Python, and Power BI to generate clear visualizations and business-focused recommendations. I build reproducible analysis pipelines, craft meaningful metrics, and present findings that drive decisions.
 </p>
 <div style="margin-top:1.6rem;display:flex;gap:1rem;flex-wrap:wrap">
-<a class="btn" href="C:/Users/kumar/Desktop/Resume/Anandh_resume.pdf" target="_blank" rel="noreferrer"><i class="fas fa-download"></i> Resume</a>
+<a class="btn" href="Resume/Anandh_resume.pdf" target="_blank" rel="noreferrer">
+<i class="fas fa-download"></i> Resume
+</a>
+<a class="btn-outline" href="https://www.linkedin.com/in/jayanandkumar/" target="_blank" rel="noreferrer">
+<i class="fab fa-linkedin-in"></i> LinkedIn
+</a>
 <a class="btn-outline" href="#contact" role="button">Let's Talk</a>
 </div>
 </div>
 <div class="home-img">
-<img src="C:/Users/kumar/Desktop/Jayanand/my photos/NP1.jpg" alt="Karri Jayanand Kumar">
+<img src="images/Profile.jpeg" alt="Karri Jayanand Kumar">
 </div>
 </section>
+
 <section id="about" style="background:transparent;padding-top:6rem;padding-bottom:4rem">
 <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center">
-<div><img src="C:/Users/kumar/Desktop/Jayanand/my photos/NP1.jpg" style="width:100%;border-radius:1rem;transform:scaleX(-1);max-width:520px" alt="Jayanand"></div>
+<div>
+<img src="images/Profile.jpeg" style="width:100%;border-radius:1.2rem;transform:scaleX(-1);max-width:480px" alt="Jayanand">
+</div>
 <div>
 <h2 class="heading">About <span style="background:linear-gradient(135deg,#00f5c3,#ff2e88);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Me</span></h2>
 <h3 style="font-size:2rem;margin-bottom:1rem">Data Analyst — Insight through Data</h3>
@@ -102,65 +238,88 @@ I specialize in extracting, cleaning and modeling data to produce dashboards and
 </div>
 </div>
 </section>
+
 <section id="coding-profiles" style="padding-top:3rem;padding-bottom:3rem">
 <h2 class="heading">Coding Profiles</h2>
 <div class="profiles-container">
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
+<div class="profile-logo">
+<img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+</div>
+<div class="profile-body">
+<h4>LinkedIn</h4>
+<p>Professional Profile</p>
+<div style="font-size:1.2rem;color:#9aa0a6">linkedin.com/in/jayanandkumar</div>
+</div>
+<div style="margin-left:auto">
+<a class="btn" href="https://www.linkedin.com/in/jayanandkumar/" target="_blank" rel="noreferrer">Open</a>
+</div>
+</div>
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://uploads.onecompiler.io/42b5cwusm/43wmyckzh/l.png" alt="LeetCode"></div>
 <div class="profile-body">
 <h4>LeetCode</h4>
 <p>Practice & algorithms</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://leetcode.com/u/Jayanandkumar/</div>
+<div style="font-size:1.2rem;color:#9aa0a6">leetcode.com/u/Jayanandkumar/</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://leetcode.com/u/Jayanandkumar/" target="_blank" rel="noreferrer">Open</a></div>
 </div>
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/github.svg" alt="GitHub"></div>
 <div class="profile-body">
 <h4>GitHub</h4>
 <p>Projects & repos</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://github.com/Jayanandkumar</div>
+<div style="font-size:1.2rem;color:#9aa0a6">github.com/Jayanandkumar</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://github.com/Jayanandkumar" target="_blank" rel="noreferrer">Open</a></div>
 </div>
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://uploads.onecompiler.io/42b5cwusm/43wmyckzh/hc.png" alt="HackerRank"></div>
 <div class="profile-body">
 <h4>HackerRank</h4>
 <p>Practice & certification</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://www.hackerrank.com/profile/jayanand298</div>
+<div style="font-size:1.2rem;color:#9aa0a6">hackerrank.com/profile/jayanand298</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://www.hackerrank.com/profile/jayanand298" target="_blank" rel="noreferrer">Open</a></div>
 </div>
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://uploads.onecompiler.io/42b5cwusm/43wmyckzh/c.png" alt="CodeChef"></div>
 <div class="profile-body">
 <h4>CodeChef</h4>
 <p>Competitive programming</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://www.codechef.com/users/jayanandkumar</div>
+<div style="font-size:1.2rem;color:#9aa0a6">codechef.com/users/jayanandkumar</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://www.codechef.com/users/jayanandkumar" target="_blank" rel="noreferrer">Open</a></div>
 </div>
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://uploads.onecompiler.io/42b5cwusm/43wmyckzh/cf.png" alt="Codeforces"></div>
 <div class="profile-body">
 <h4>Codeforces</h4>
 <p>Contests & rating</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://codeforces.com/profile/Jayanand</div>
+<div style="font-size:1.2rem;color:#9aa0a6">codeforces.com/profile/Jayanand</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://codeforces.com/profile/Jayanand" target="_blank" rel="noreferrer">Open</a></div>
 </div>
-<div class="profile-card glass-card">
+
+<div class="glass-card profile-card">
 <div class="profile-logo"><img src="https://uploads.onecompiler.io/42b5cwusm/43wmyckzh/gfg.png" alt="GfG"></div>
 <div class="profile-body">
 <h4>GeeksforGeeks</h4>
 <p>Articles & practice</p>
-<div style="font-size:1.2rem;color:#9aa0a6">https://www.geeksforgeeks.org/profile/jayanand298</div>
+<div style="font-size:1.2rem;color:#9aa0a6">geeksforgeeks.org/profile/jayanand298</div>
 </div>
 <div style="margin-left:auto"><a class="btn" href="https://www.geeksforgeeks.org/profile/jayanand298" target="_blank" rel="noreferrer">Open</a></div>
 </div>
+
 </div>
 </section>
+
 <section id="skills" style="padding-top:3rem;padding-bottom:3rem">
 <h2 class="heading">My Skills</h2>
 <div class="skills-grid">
@@ -221,193 +380,222 @@ I specialize in extracting, cleaning and modeling data to produce dashboards and
 </div>
 </div>
 </section>
+
 <section id="certifications" style="padding-top:3rem;padding-bottom:3rem">
 <h2 class="heading">My Certifications</h2>
 <div class="certificates-grid">
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="python">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="python">
 <div class="certificate-body">
 <h3>Python Certificate</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\python.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/python.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Core Python skills validation</p>
+<a class="btn" href="certificates/python.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="redhat">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="redhat">
 <div class="certificate-body">
 <h3>Red Hat Certificate</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\23mh1a4225redhat.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/23mh1a4225redhat.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Linux / automation expertise</p>
+<a class="btn" href="certificates/23mh1a4225redhat.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="adobe">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="Adobe">
 <div class="certificate-body">
 <h3>Adobe Certificate</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\Adobe.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/Adobe.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Design & digital tools</p>
+<a class="btn" href="certificates/Adobe.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="c">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="C">
 <div class="certificate-body">
 <h3>C Programming</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\C.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/C.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Systems programming basics</p>
+<a class="btn" href="certificates/C.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="dbms">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="DBMS">
 <div class="certificate-body">
 <h3>DBMS</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\dbms.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/dbms.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Database management concepts</p>
+<a class="btn" href="certificates/dbms.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="ecert1">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="eCertificate1">
 <div class="certificate-body">
 <h3>eCertificate 1</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\eCertificate.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/eCertificate.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Additional course achievement</p>
+<a class="btn" href="certificates/eCertificate.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="ecert2">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="eCertificate2">
 <div class="certificate-body">
 <h3>eCertificate 2</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\eCertificate2.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/eCertificate2.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Online program completion</p>
+<a class="btn" href="certificates/eCertificate2.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="htmlcss">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="HTML CSS">
 <div class="certificate-body">
 <h3>HTML &amp; CSS</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\HTML and CSS.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/HTML and CSS.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Frontend fundamentals</p>
+<a class="btn" href="certificates/HTML and CSS.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="javascript">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="JS">
 <div class="certificate-body">
 <h3>JavaScript</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\Javascript.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/Javascript.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Web scripting essentials</p>
+<a class="btn" href="certificates/Javascript.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="resume">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="Resume">
 <div class="certificate-body">
-<h3>Resume</h3>
-<p class="meta">C:\Users\kumar\Desktop\Resume\Anandh_resume.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Resume/Anandh_resume.pdf" target="_blank" rel="noreferrer">View</a>
+<h3>Resume (PDF)</h3>
+<p class="meta">Current CV version</p>
+<a class="btn" href="Resume/Anandh_resume.pdf" target="_blank" rel="noreferrer">View Resume</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="oracle">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="Oracle Java">
 <div class="certificate-body">
 <h3>Oracle Java</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\oracle course 3 java certificate.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/oracle course 3 java certificate.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<p class="meta">Java programming course</p>
+<a class="btn" href="certificates/oracle course 3 java certificate.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 <div class="certificate-block glass-card">
-<img class="certificate-thumb" src="C:/Users/kumar/Desktop/Jayanand/certificates/prompt.png" alt="pp">
+<img class="certificate-thumb" src="certificates/prompt.png" alt="PP">
 <div class="certificate-body">
-<h3>Presentation</h3>
-<p class="meta">C:\Users\kumar\Desktop\Jayanand\certificates\pp.pdf</p>
-<a class="btn" href="C:/Users/kumar/Desktop/Jayanand/certificates/pp.pdf" target="_blank" rel="noreferrer">View Credential</a>
+<h3>Presentation Skills</h3>
+<p class="meta">Presentation / PPT</p>
+<a class="btn" href="certificates/pp.pdf" target="_blank" rel="noreferrer">View Credential</a>
 </div>
 </div>
+
 </div>
 </section>
+
 <section id="projects" style="padding-top:3rem;padding-bottom:3rem">
 <h2 class="heading">My Projects</h2>
 <div class="projects-grid">
+
 <div class="project-card">
-<img class="project-thumb" src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_2cf035f5.jpg" alt="11TASK Screenshot">
+<img class="project-thumb" src="images/WhatsApp Image 2025-12-10 at 10.15.09_2cf035f5.jpg" alt="11TASK Screenshot">
 <div class="project-body">
 <h4>11TASK Report</h4>
 <p>A Power BI report covering task-level KPIs and visual breakdowns.</p>
 <div class="project-actions">
-<a class="btn" href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_2cf035f5.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
-<a class="btn-outline" href="C:/Users/kumar/Desktop/Dashboards/11TASK[1].pbix" target="_blank" rel="noreferrer">Open PBIX</a>
+<a class="btn" href="images/WhatsApp Image 2025-12-10 at 10.15.09_2cf035f5.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
+<a class="btn-outline" href="Dashboards/11TASK[1].pbix" download rel="noreferrer">Download PBIX</a>
 </div>
 </div>
 </div>
+
 <div class="project-card">
-<img class="project-thumb" src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_9ba8bb03.jpg" alt="dash Screenshot">
+<img class="project-thumb" src="images/WhatsApp Image 2025-12-10 at 10.15.09_9ba8bb03.jpg" alt="dash Screenshot">
 <div class="project-body">
 <h4>Dash Report</h4>
 <p>Interactive dashboard with regional and product-level metrics.</p>
 <div class="project-actions">
-<a class="btn" href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_9ba8bb03.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
-<a class="btn-outline" href="C:/Users/kumar/Desktop/Dashboards/dash.pbix" target="_blank" rel="noreferrer">Open PBIX</a>
+<a class="btn" href="images/WhatsApp Image 2025-12-10 at 10.15.09_9ba8bb03.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
+<a class="btn-outline" href="Dashboards/dash.pbix" download rel="noreferrer">Download PBIX</a>
 </div>
 </div>
 </div>
+
 <div class="project-card">
-<img class="project-thumb" src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_c39f5831.jpg" alt="panda Screenshot">
+<img class="project-thumb" src="images/WhatsApp Image 2025-12-10 at 10.15.09_c39f5831.jpg" alt="panda Screenshot">
 <div class="project-body">
 <h4>Panda Dashboard</h4>
 <p>Customer and sales analysis with colorful visuals and KPIs.</p>
 <div class="project-actions">
-<a class="btn" href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.09_c39f5831.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
-<a class="btn-outline" href="C:/Users/kumar/Desktop/Dashboards/panda_dashboard[1].pbix" target="_blank" rel="noreferrer">Open PBIX</a>
+<a class="btn" href="images/WhatsApp Image 2025-12-10 at 10.15.09_c39f5831.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
+<a class="btn-outline" href="Dashboards/panda_dashboard[1].pbix" download rel="noreferrer">Download PBIX</a>
 </div>
 </div>
 </div>
+
 <div class="project-card">
-<img class="project-thumb" src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.10_3fa022d2.jpg" alt="taskdash Screenshot">
+<img class="project-thumb" src="images/WhatsApp Image 2025-12-10 at 10.15.10_3fa022d2.jpg" alt="taskdash Screenshot">
 <div class="project-body">
 <h4>TaskDash</h4>
 <p>Task monitoring dashboard with timeline and distribution charts.</p>
 <div class="project-actions">
-<a class="btn" href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.10_3fa022d2.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
-<a class="btn-outline" href="C:/Users/kumar/Desktop/Dashboards/taskdash.pbix" target="_blank" rel="noreferrer">Open PBIX</a>
+<a class="btn" href="images/WhatsApp Image 2025-12-10 at 10.15.10_3fa022d2.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
+<a class="btn-outline" href="Dashboards/taskdash.pbix" download rel="noreferrer">Download PBIX</a>
 </div>
 </div>
 </div>
+
 <div class="project-card">
-<img class="project-thumb" src="C:/Users/kumar/Desktop/power bi/WhatsApp Image 2025-12-10 at 10.15.10_a1938f48.jpg" alt="Advance1 Screenshot">
+<img class="project-thumb" src="images/WhatsApp Image 2025-12-10 at 10.15.10_a1938f48.jpg" alt="23completed Screenshot">
 <div class="project-body">
-<h4>Advance1</h4>
-<p>Advanced analytics dashboard with slicers and KPI selectors.</p>
+<h4>23Completed Report</h4>
+<p>Completed tasks and performance summary dashboard.</p>
 <div class="project-actions">
-<a class="btn" href="C:/Users/kumar/Desktop/power bi/WhatsApp Image 2025-12-10 at 10.15.10_a1938f48.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
-<a class="btn-outline" href="C:/Users/kumar/Desktop/power bi/Advance1.pbix" target="_blank" rel="noreferrer">Open PBIX</a>
+<a class="btn" href="images/WhatsApp Image 2025-12-10 at 10.15.10_a1938f48.jpg" target="_blank" rel="noreferrer">View Screenshot</a>
+<a class="btn-outline" href="Dashboards/23completed.pbix" download rel="noreferrer">Download PBIX</a>
 </div>
 </div>
 </div>
+
 </div>
+
 <h3 style="text-align:center;margin-top:2rem;margin-bottom:1rem;color:#a9a9ad">Additional Screenshots</h3>
 <div class="gallery-grid">
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.21_9a8ed064.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.21_9a8ed064.jpg" alt="img"></a></div>
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.34_f0ba6535.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.34_f0ba6535.jpg" alt="img"></a></div>
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.35_52d51925.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.35_52d51925.jpg" alt="img"></a></div>
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.38_ac9635f8.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.38_ac9635f8.jpg" alt="img"></a></div>
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.39_29179112.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.39_29179112.jpg" alt="img"></a></div>
-<div class="gallery-item"><a href="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.40_62efadb5.jpg" target="_blank"><img src="C:/Users/kumar/Desktop/Dashboards/WhatsApp Image 2025-12-10 at 10.15.40_62efadb5.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.21_9a8ed064.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.21_9a8ed064.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.34_f0ba6535.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.34_f0ba6535.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.35_52d51925.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.35_52d51925.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.38_ac9635f8.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.38_ac9635f8.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.39_29179112.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.39_29179112.jpg" alt="img"></a></div>
+<div class="gallery-item"><a href="images/WhatsApp Image 2025-12-10 at 10.15.40_62efadb5.jpg" target="_blank"><img src="images/WhatsApp Image 2025-12-10 at 10.15.40_62efadb5.jpg" alt="img"></a></div>
 </div>
 </section>
+
 <section id="contact" style="padding-top:3rem;padding-bottom:6rem">
 <h2 class="heading">Let's Build Something Together</h2>
 <form style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:1rem">
-<input type="text" placeholder="Your Name" style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.06);background:transparent;color:#f0f2f5">
-<input type="email" placeholder="Your Email" style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.06);background:transparent;color:#f0f2f5">
-<textarea rows="6" placeholder="Message..." style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.06);background:transparent;color:#f0f2f5"></textarea>
+<input type="text" placeholder="Your Name" style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.14);background:rgba(5,5,12,.9);color:#f0f2f5">
+<input type="email" placeholder="Your Email" style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.14);background:rgba(5,5,12,.9);color:#f0f2f5">
+<textarea rows="6" placeholder="Message..." style="padding:1rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.14);background:rgba(5,5,12,.9);color:#f0f2f5"></textarea>
 <button class="btn" type="submit">Send Message</button>
 </form>
 </section>
 </main>
+
 <footer class="footer">
 <div class="footer-text">© 2025 Karri Jayanand Kumar | All Rights Reserved.</div>
 </footer>
+
 <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 <script>
-new Typed('.typing-text',{strings:["Turning Data into Insights","Visualizing for Impact","SQL • Python • Power BI"],typeSpeed:60,backSpeed:30,loop:true});
-const themeToggle=document.getElementById('theme-toggle-icon');themeToggle.addEventListener('click',()=>{document.body.classList.toggle('light');themeToggle.classList.toggle('fa-sun');themeToggle.classList.toggle('fa-moon');});
+new Typed('.typing-text',{
+strings:["Turning Data into Insights","Visualizing for Impact","SQL • Python • Power BI"],
+typeSpeed:60,
+backSpeed:30,
+loop:true
+});
 </script>
 </body>
 </html>
